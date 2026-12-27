@@ -46,6 +46,7 @@ class PatchFile:
     source: Path
     output: Path
     replacements: list[Replacement] = field(default_factory=list)
+    explicit_range_bullet: bool = False
     light_speed_bullet: bool = False
 
 
@@ -126,52 +127,63 @@ def replacements_for_macro(
     range_factor: Decimal,
     light_speed_threshold: Decimal,
     include_missiles: bool,
-) -> tuple[list[Replacement], bool]:
+) -> tuple[list[Replacement], bool, bool]:
     macro_name = macro.get("name")
     props = macro.find("properties")
     if not macro_name or props is None:
-        return [], False
+        return [], False, False
 
     replacements: list[Replacement] = []
+    explicit_range_bullet = False
     light_speed_bullet = False
 
     bullet = props.find("bullet")
     if bullet is not None:
-        speed = parse_decimal(bullet.get("speed"))
-        light_speed_bullet = speed is not None and speed >= light_speed_threshold
-
-        if speed is not None and speed > 0 and not light_speed_bullet:
-            replacements.append(
-                Replacement(
-                    kind="speed",
-                    selector=macro_selector(macro_name, "bullet", "speed"),
-                    value=format_decimal(speed * projectile_factor),
-                )
+        explicit_range = parse_decimal(bullet.get("range"))
+        if explicit_range is not None and explicit_range > 0:
+            # Explicit-range bullets in X4 are beam-type weapons where `range`
+            # defines reach and `lifetime` defines beam burn duration. Scale only
+            # `range` so beam DPS, heat, and firing cadence stay unchanged.
+            explicit_range_bullet = True
+            add_scaled_replacement(
+                replacements,
+                stats,
+                macro_name,
+                "bullet",
+                "range",
+                bullet.get("range"),
+                range_factor,
+                "range",
             )
-        elif bullet.get("speed") is not None and (speed is None or speed <= 0):
-            stats.skipped_nonpositive_values += 1
+        else:
+            if bullet.get("range") is not None:
+                stats.skipped_nonpositive_values += 1
 
-        lifetime_factor = range_factor if light_speed_bullet else projectile_factor
-        add_scaled_replacement(
-            replacements,
-            stats,
-            macro_name,
-            "bullet",
-            "lifetime",
-            bullet.get("lifetime"),
-            lifetime_factor,
-            "lifetime",
-        )
-        add_scaled_replacement(
-            replacements,
-            stats,
-            macro_name,
-            "bullet",
-            "range",
-            bullet.get("range"),
-            range_factor,
-            "range",
-        )
+            speed = parse_decimal(bullet.get("speed"))
+            light_speed_bullet = speed is not None and speed >= light_speed_threshold
+
+            if speed is not None and speed > 0 and not light_speed_bullet:
+                replacements.append(
+                    Replacement(
+                        kind="speed",
+                        selector=macro_selector(macro_name, "bullet", "speed"),
+                        value=format_decimal(speed * projectile_factor),
+                    )
+                )
+            elif bullet.get("speed") is not None and (speed is None or speed <= 0):
+                stats.skipped_nonpositive_values += 1
+
+            lifetime_factor = range_factor if light_speed_bullet else projectile_factor
+            add_scaled_replacement(
+                replacements,
+                stats,
+                macro_name,
+                "bullet",
+                "lifetime",
+                bullet.get("lifetime"),
+                lifetime_factor,
+                "lifetime",
+            )
 
     if include_missiles:
         missile = props.find("missile")
@@ -212,7 +224,7 @@ def replacements_for_macro(
                     "lock_range",
                 )
 
-    return replacements, light_speed_bullet
+    return replacements, explicit_range_bullet, light_speed_bullet
 
 
 def discover_patches(
@@ -237,7 +249,7 @@ def discover_patches(
         output = output_root / rel
 
         for macro in root.findall("macro"):
-            replacements, light_speed = replacements_for_macro(
+            replacements, explicit_range, light_speed = replacements_for_macro(
                 macro=macro,
                 stats=stats,
                 projectile_factor=projectile_factor,
@@ -249,6 +261,7 @@ def discover_patches(
                 continue
             patch = by_output.setdefault(output, PatchFile(source=source, output=output))
             patch.replacements.extend(replacements)
+            patch.explicit_range_bullet = patch.explicit_range_bullet or explicit_range
             patch.light_speed_bullet = patch.light_speed_bullet or light_speed
 
     return [by_output[path] for path in sorted(by_output)], stats
@@ -320,6 +333,7 @@ def write_manifest(
     lock_range_replacements = sum(
         1 for patch in patches for rep in patch.replacements if rep.selector.endswith("/properties/lock/@range")
     )
+    explicit_range_bullet_files = sum(1 for patch in patches if patch.explicit_range_bullet)
     light_speed_files = sum(1 for patch in patches if patch.light_speed_bullet)
 
     lines = [
@@ -334,6 +348,7 @@ def write_manifest(
         f"- Include missiles: {'yes' if include_missiles else 'no'}",
         f"- Generated patch files: {len(patches)}",
         f"- Bullet projectile macro files patched: {bullet_files}",
+        f"- Explicit-range beam macro files patched (range-only): {explicit_range_bullet_files}",
         f"- Light-speed bullet macro files patched with lifetime-only speed handling: {light_speed_files}",
         f"- Missile macro files patched: {missile_files}",
         f"- Attribute replacements: {replacement_count}",

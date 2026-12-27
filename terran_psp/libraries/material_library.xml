@@ -53,18 +53,6 @@
           <property type="Float" name="camera_fade_range_far_end" value="120000.0" />
         </properties>
       </material>
-      <material name="psp_distortion_heavy" shader="xu_distortion" blendmode="DISTORTION" preview="none" priority="1">
-        <properties>
-          <property type="BitMap" name="normal_map" value="assets\textures\fx\bullet_distortion_01_normal" />
-          <property type="BitMap" name="mask_map" value="assets\textures\fx\bullet_distortion_01_mask_diff" />
-          <property type="Float" name="mat_strength" value="-5.5" />
-          <property type="Float" name="camera_fade_range_near_start" value="0.0" />
-          <property type="Float" name="camera_fade_range_near_end" value="8.0" />
-          <property type="Float" name="mat_mode" value="0.0" />
-          <property type="Float" name="angle_fade_speed" value="0.1" />
-          <property type="Float" name="angle_fade_offset" value="0.0" />
-        </properties>
-      </material>
       <material name="psp_distortion_sphere" shader="xu_distortion" blendmode="DISTORTION" preview="none">
         <properties>
           <property type="Float" name="mat_strength" value="120.0" />
@@ -73,18 +61,6 @@
           <property type="Float" name="mat_mode" value="0.0" />
           <property type="Float" name="angle_fade_speed" value="-0.5" />
           <property type="Float" name="angle_fade_offset" value="1.0" />
-        </properties>
-      </material>
-      <material name="psp_distortion_core" shader="xu_distortion" blendmode="DISTORTION" preview="none" priority="1">
-        <properties>
-          <property type="BitMap" name="normal_map" value="assets\textures\fx\bullet_distortion_01_normal" />
-          <property type="BitMap" name="mask_map" value="assets\textures\fx\bullet_distortion_01_mask_diff" />
-          <property type="Float" name="mat_strength" value="-14.0" />
-          <property type="Float" name="camera_fade_range_near_start" value="0.5" />
-          <property type="Float" name="camera_fade_range_near_end" value="18.0" />
-          <property type="Float" name="mat_mode" value="0.0" />
-          <property type="Float" name="angle_fade_speed" value="0.05" />
-          <property type="Float" name="angle_fade_offset" value="0.0" />
         </properties>
       </material>
       <material name="psp_hw_warpbubble" shader="xu_distortion" blendmode="DISTORTION" preview="none" priority="2">
@@ -103,12 +79,6 @@
           <property type="Float" name="camera_fade_range_near_start" value="0.5" />
           <property type="Float" name="camera_fade_range_near_end" value="18.0" />
           <property type="Float" name="mat_mode" value="0.0" />
-        </properties>
-      </material>
-      <material name="psp_hw_ring_glow" shader="p1_simple_unlit" blendmode="ADDITIVE" preview="none" priority="100">
-        <properties>
-          <property type="BitMap" name="diffuse_map" value="assets\textures\fx\fx_warpring_01_diff" />
-          <property type="Float" name="diffuseStr" value="0.03" />
         </properties>
       </material>
       <material name="psp_singularity_lens_glow" shader="p1_complex_unlit_fresnel" blendmode="ADDITIVE_SINGLE" preview="none">
@@ -134,34 +104,6 @@
           <property type="Float" name="fresnel_power" value="1.2" />
           <property type="Float" name="fresnel_min" value="0.0" />
           <property type="Float" name="fresnel_boost" value="11.0" />
-        </properties>
-      </material>
-      <material name="psp_singularity_swirl" shader="p1_complex_unlit" blendmode="ADDITIVE" preview="none">
-        <properties>
-          <property type="BitMap" name="diffuse_map" value="assets\fx\textures\beam_fx_01_diff" />
-          <property type="BitMap" name="diffuse2_map" value="assets\fx\textures\beam_fx_01_inverted_diff" />
-          <property type="BitMap" name="diffuse3_map" value="assets\fx\textures\beam_fx_01_diff" />
-          <property type="Float" name="diffuseStr" value="2.2" />
-          <property type="Float" name="diffuse2Str" value="2.6" />
-          <property type="Float" name="diffuse3Str" value="3.2" />
-          <property type="Integer" name="dblend1" value="3" />
-          <property type="Integer" name="dblend2" value="5" />
-          <property type="Color" name="color_emissive" r="120" g="205" b="255" a="255" value="(color 120 205 255)" />
-          <property type="Float" name="base_hue_shift" value="0.0" />
-          <property type="Float" name="base_saturation_shift" value="0.35" />
-          <property type="Float" name="base_brightness_shift" value="1.18" />
-          <property type="Float" name="angle_fade" value="0.0" />
-          <property type="Float" name="angle_fade_speed" value="0.0" />
-          <property type="Float" name="angle_fade_offset" value="0.0" />
-          <property type="Float" name="softparticle_range_min" value="0.0" />
-          <property type="Float" name="softparticle_range_max" value="0.1" />
-          <property type="Float" name="alpha1Str" value="1.0" />
-          <property type="Float" name="alpha2Str" value="1.0" />
-          <property type="Float" name="alpha3Str" value="1.0" />
-          <property type="Float" name="camera_fade_range_near_start" value="1.0" />
-          <property type="Float" name="camera_fade_range_near_end" value="5.0" />
-          <property type="Float" name="camera_fade_range_far_start" value="100000.0" />
-          <property type="Float" name="camera_fade_range_far_end" value="120000.0" />
         </properties>
       </material>
   </add>

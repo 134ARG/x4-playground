@@ -234,17 +234,17 @@
           <quaternion qx="0" qy="0.7071066" qz="0" qw="-0.7071069" />
         </offset>
       </connection>
-      <connection name="con_engine_01" group="group_engines " tags="engine large standard ">
+      <connection name="con_engine_01" group="group_engines" tags="engine large standard ">
         <offset>
           <position x="-103.3728" y="59.90332" z="145.4906" />
         </offset>
       </connection>
-      <connection name="con_engine_02" group="group_engines " tags="engine large standard ">
+      <connection name="con_engine_02" group="group_engines" tags="engine large standard ">
         <offset>
           <position x="0.09863281" y="-119.3159" z="145.4905" />
         </offset>
       </connection>
-      <connection name="con_engine_03" group="group_engines " tags="engine large standard ">
+      <connection name="con_engine_03" group="group_engines" tags="engine large standard ">
         <offset>
           <position x="103.5713" y="59.90259" z="145.4906" />
         </offset>
@@ -288,63 +288,63 @@
           <quaternion qx="0.000392895" qy="-4.38237e-05" qz="-0.9628564" qw="-0.2700139" />
         </offset>
       </connection>
-      <connection name="con_shield_m_01" group="group_engines "
+      <connection name="con_shield_m_01" group="group_engines"
         tags="hittable medium shield standard ">
         <offset>
           <position x="111.6827" y="-0.06564188" z="133.8021" />
           <quaternion qx="0.4930179" qy="-0.4930179" qz="0.5062994" qw="-0.5074718" />
         </offset>
       </connection>
-      <connection name="con_shield_m_02" group="  group_mid_up_rear  "
+      <connection name="con_shield_m_02" group="group_mid_up_rear"
         tags="hittable medium shield standard ">
         <offset>
           <position x="0" y="218.4843" z="-255.5443" />
           <quaternion qx="2.3551e-06" qy="-1.51e-07" qz="0" qw="-1" />
         </offset>
       </connection>
-      <connection name="con_shield_m_03" group="  group_front_up_mid "
+      <connection name="con_shield_m_03" group="group_front_up_mid"
         tags="hittable medium shield standard ">
         <offset>
           <position x="0" y="168.5685" z="158.5894" />
           <quaternion qx="1.6833e-06" qy="0.976515" qz="0.2154495" qw="-1.942e-07" />
         </offset>
       </connection>
-      <connection name="con_shield_m_04" group="     group_rear_left_down "
+      <connection name="con_shield_m_04" group="group_rear_left_down"
         tags="hittable medium shield standard ">
         <offset>
           <position x="-185.908" y="-49.29932" z="-228.4818" />
           <quaternion qx="-0.05289" qy="0.7121162" qz="-0.05286239" qw="-0.6980678" />
         </offset>
       </connection>
-      <connection name="con_shield_m_05" group="      group_rear_right_down "
+      <connection name="con_shield_m_05" group="group_rear_right_down"
         tags="hittable medium shield standard ">
         <offset>
           <position x="185.6948" y="-49.26743" z="-228.6734" />
           <quaternion qx="0.05332008" qy="0.7042311" qz="0.05242854" qw="-0.7060217" />
         </offset>
       </connection>
-      <connection name="con_shield_m_07" group=" group_mid_down_mid  "
+      <connection name="con_shield_m_07" group="group_mid_down_mid"
         tags="hittable medium shield standard ">
         <offset>
           <position x="-172.1411" y="-97.00098" z="-280.1281" />
           <quaternion qx="-0.6101816" qy="0.3555235" qz="-0.6427931" qw="-0.2968139" />
         </offset>
       </connection>
-      <connection name="con_shield_m_08" group=" group_rear_up_mid "
+      <connection name="con_shield_m_08" group="group_rear_up_mid"
         tags="hittable medium shield standard ">
         <offset>
           <position x="172.0713" y="-97.05933" z="-280.1484" />
           <quaternion qx="0.6406698" qy="0.298648" qz="0.6130908" qw="-0.3528049" />
         </offset>
       </connection>
-      <connection name="con_shield_m_09" group="group_engines "
+      <connection name="con_shield_m_09" group="group_engines"
         tags="hittable medium shield standard ">
         <offset>
           <position x="-111.4368" y="-0.06564188" z="133.8021" />
           <quaternion qx="0.4928723" qy="0.4928724" qz="-0.5076133" qw="-0.5064409" />
         </offset>
       </connection>
-      <connection name="con_shield_m_10" group="  group_front_up_right  "
+      <connection name="con_shield_m_10" group="group_front_up_right"
         tags="hittable medium shield standard ">
         <offset>
           <position x="145.9846" y="-84.28424" z="158.5894" />
@@ -366,77 +366,77 @@
           <position x="0" y="170" z="-50" />
         </offset>
       </connection>
-      <connection name="con_turret_l_01" group="      group_rear_up_mid "
+      <connection name="con_turret_l_01" group="group_rear_up_mid"
         tags="combat large missile standard turret highpower">
         <offset>
           <position x="173.8308" y="-95.76856" z="-229.0483" />
           <quaternion qx="-3.177e-07" qy="3.684e-07" qz="0.887011" qw="-0.4617484" />
         </offset>
       </connection>
-      <connection name="con_turret_l_02" group=" group_mid_down_mid  "
+      <connection name="con_turret_l_02" group="group_mid_down_mid"
         tags="combat large missile standard turret highpower">
         <offset>
           <position x="-173.4875" y="-97.94434" z="-229.0483" />
           <quaternion qx="1.335e-07" qy="-1.335e-07" qz="-0.8870107" qw="-0.461749" />
         </offset>
       </connection>
-      <connection name="con_turret_m_01" group="     group_rear_left_down "
+      <connection name="con_turret_m_01" group="group_rear_left_down"
         tags="combat hittable medium missile standard turret ">
         <offset>
           <position x="-186.4042" y="-49.39645" z="-243.7311" />
           <quaternion qx="-1.95314e-05" qy="0.009933732" qz="-0.07477819" qw="-0.9971507" />
         </offset>
       </connection>
-      <connection name="con_turret_m_02" group="      group_rear_right_down "
+      <connection name="con_turret_m_02" group="group_rear_right_down"
         tags="combat hittable medium missile standard turret ">
         <offset>
           <position x="186.0655" y="-49.30453" z="-213.7813" />
           <quaternion qx="0.0006596246" qy="0.001022161" qz="0.07509266" qw="-0.9971759" />
         </offset>
       </connection>
-      <connection name="con_turret_m_03" group="  group_mid_up_rear  "
+      <connection name="con_turret_m_03" group="group_mid_up_rear"
         tags="combat hittable medium missile standard turret ">
         <offset>
           <position x="0" y="218.4845" z="-238.7178" />
           <quaternion qx="1.01779e-05" qy="-2.384e-07" qz="0" qw="-1" />
         </offset>
       </connection>
-      <connection name="con_turret_m_04" group="  group_front_up_mid "
+      <connection name="con_turret_m_04" group="group_front_up_mid"
         tags="combat hittable medium missile standard turret ">
         <offset>
           <position x="0" y="161.9442" z="175.427" />
           <quaternion qx="-0.2142939" qy="0" qz="0" qw="-0.9767693" />
         </offset>
       </connection>
-      <connection name="con_turret_m_05" group="     group_rear_left_down "
+      <connection name="con_turret_m_05" group="group_rear_left_down"
         tags="combat hittable medium missile standard turret ">
         <offset>
           <position x="-186.293" y="-49.33905" z="-213.8108" />
           <quaternion qx="-0.0001642548" qy="0.009918165" qz="-0.07509553" qw="-0.9971271" />
         </offset>
       </connection>
-      <connection name="con_turret_m_06" group="      group_rear_right_down "
+      <connection name="con_turret_m_06" group="group_rear_right_down"
         tags="combat hittable medium missile standard turret ">
         <offset>
           <position x="185.7566" y="-49.29871" z="-243.6892" />
           <quaternion qx="0.000594976" qy="-0.001738916" qz="0.07477573" qw="-0.9971987" />
         </offset>
       </connection>
-      <connection name="con_turret_m_07" group="  group_mid_up_rear  "
+      <connection name="con_turret_m_07" group="group_mid_up_rear"
         tags="combat hittable medium missile standard turret ">
         <offset>
           <position x="0" y="218.4842" z="-273.5792" />
           <quaternion qx="2.6226e-06" qy="-2.384e-07" qz="0" qw="-1" />
         </offset>
       </connection>
-      <connection name="con_turret_m_08" group="  group_front_up_right  "
+      <connection name="con_turret_m_08" group="group_front_up_right"
         tags="combat hittable medium missile standard turret ">
         <offset>
           <position x="140.2477" y="-80.97208" z="175.427" />
           <quaternion qx="-0.1071469" qy="0.185584" qz="0.845907" qw="-0.4883846" />
         </offset>
       </connection>
-      <connection name="con_turret_m_09" group="   group_front_up_left "
+      <connection name="con_turret_m_09" group="group_front_up_left"
         tags="combat hittable medium missile standard turret ">
         <offset>
           <position x="-140.2477" y="-80.97206" z="175.427" />
@@ -767,7 +767,7 @@
           </part>
         </parts>
       </connection>
-      <connection name="con_shield_m_06" group="   group_front_up_left "
+      <connection name="con_shield_m_06" group="group_front_up_left"
         tags="hittable medium shield standard ">
         <offset>
           <position x="-145.9846" y="-84.28424" z="158.5894" />

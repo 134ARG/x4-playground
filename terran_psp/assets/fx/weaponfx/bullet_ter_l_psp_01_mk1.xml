@@ -144,7 +144,7 @@
           </part>
         </parts>
       </connection>
-      <connection name="Connection04" tags="animation part nocollision  ">
+      <connection name="Connection04" tags="animation part nocollision noshadowcaster  ">
         <offset>
           <position x="0" y="0" z="132" />
         </offset>
